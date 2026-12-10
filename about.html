@@ -197,12 +197,27 @@
     <section class="section">
       <div class="section-head">
         <h2>mixed-media painting</h2>
+        <span class="aside" id="paintings-counter">1&ndash;3 of 11</span>
       </div>
 
-      <div class="paintings-grid">
-        <img src="assets/paintings/painting-1.jpg" alt="Painting by Negar">
-        <img src="assets/paintings/painting-2.jpg" alt="Painting by Negar">
-        <img src="assets/paintings/painting-3.jpg" alt="Painting by Negar">
+      <div class="paintings-carousel">
+        <button class="paintings-nav paintings-prev" type="button" aria-label="Previous painting" disabled>&lsaquo;</button>
+        <div class="paintings-viewport">
+          <div class="paintings-track" id="paintings-track">
+            <img src="assets/paintings/painting-1.jpg" alt="Mixed-media painting by Negar">
+            <img src="assets/paintings/painting-2.jpg" alt="Mixed-media painting by Negar">
+            <img src="assets/paintings/painting-3.jpg" alt="Mixed-media painting by Negar">
+            <img src="assets/paintings/painting-4.png" alt="Mixed-media painting by Negar" loading="lazy">
+            <img src="assets/paintings/painting-5.jpg" alt="Mixed-media painting by Negar" loading="lazy">
+            <img src="assets/paintings/painting-6.png" alt="Mixed-media painting by Negar" loading="lazy">
+            <img src="assets/paintings/painting-7.png" alt="Mixed-media painting by Negar" loading="lazy">
+            <img src="assets/paintings/painting-8.jpg" alt="Mixed-media painting by Negar" loading="lazy">
+            <img src="assets/paintings/painting-9.png" alt="Mixed-media painting by Negar" loading="lazy">
+            <img src="assets/paintings/painting-10.png" alt="Mixed-media painting by Negar" loading="lazy">
+            <img src="assets/paintings/painting-11.jpg" alt="Mixed-media painting by Negar" loading="lazy">
+          </div>
+        </div>
+        <button class="paintings-nav paintings-next" type="button" aria-label="Next painting">&rsaquo;</button>
       </div>
     </section>
 
@@ -317,6 +332,42 @@
         }
       },
     });
+
+    (function () {
+      const track = document.getElementById('paintings-track');
+      const prevBtn = document.querySelector('.paintings-prev');
+      const nextBtn = document.querySelector('.paintings-next');
+      const counter = document.getElementById('paintings-counter');
+      if (!track || !prevBtn || !nextBtn) return;
+
+      const items = track.querySelectorAll('img');
+      let index = 0;
+
+      function visibleCount() {
+        return window.innerWidth <= 720 ? 2 : 3;
+      }
+
+      function update() {
+        const visible = visibleCount();
+        const maxIndex = Math.max(0, items.length - visible);
+        index = Math.max(0, Math.min(index, maxIndex));
+
+        const gap = parseFloat(getComputedStyle(track).gap) || 0;
+        const itemWidth = items[0].getBoundingClientRect().width;
+        track.style.transform = 'translateX(' + (-index * (itemWidth + gap)) + 'px)';
+
+        prevBtn.disabled = index === 0;
+        nextBtn.disabled = index >= maxIndex;
+        if (counter) {
+          counter.textContent = (index + 1) + '–' + Math.min(index + visible, items.length) + ' of ' + items.length;
+        }
+      }
+
+      prevBtn.addEventListener('click', function () { index -= 1; update(); });
+      nextBtn.addEventListener('click', function () { index += 1; update(); });
+      window.addEventListener('resize', update);
+      update();
+    })();
   </script>
 </body>
 </html>

@@ -1521,15 +1521,24 @@ footer.foot a:hover { color: var(--accent); border-color: var(--accent); }
   font-weight: 500;
 }
 
-/* -------- about page: paintings grid -------- */
-.paintings-grid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 0.7rem;
+/* -------- about page: paintings carousel -------- */
+.paintings-carousel {
+  position: relative;
   margin: 1.5rem 0;
 }
-.paintings-grid img {
-  width: 100%;
+.paintings-viewport {
+  overflow: hidden;
+  border-radius: 4px;
+}
+.paintings-track {
+  display: flex;
+  gap: 0.7rem;
+  transition: transform 0.35s ease;
+  will-change: transform;
+}
+.paintings-track img {
+  flex: 0 0 calc((100% - 1.4rem) / 3);
+  width: calc((100% - 1.4rem) / 3);
   aspect-ratio: 3 / 4;
   object-fit: cover;
   border-radius: 4px;
@@ -1537,9 +1546,48 @@ footer.foot a:hover { color: var(--accent); border-color: var(--accent); }
   background: var(--accent-soft);
   transition: transform 0.25s ease, box-shadow 0.25s ease;
 }
-.paintings-grid img:hover {
+.paintings-track img:hover {
   transform: translateY(-3px);
   box-shadow: 0 8px 16px rgba(31,26,24,0.1);
+}
+.paintings-nav {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 2;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: 1px solid var(--rule);
+  background: var(--paper);
+  color: var(--ink);
+  font-size: 20px;
+  line-height: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  box-shadow: 0 2px 8px rgba(31,26,24,0.12);
+  transition: background 0.2s ease, color 0.2s ease, opacity 0.2s ease;
+}
+.paintings-nav:hover:not(:disabled) {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #fff;
+}
+.paintings-nav:disabled {
+  opacity: 0.3;
+  cursor: default;
+}
+.paintings-prev { left: -14px; }
+.paintings-next { right: -14px; }
+@media (max-width: 720px) {
+  .paintings-track img {
+    flex: 0 0 calc((100% - 0.7rem) / 2);
+    width: calc((100% - 0.7rem) / 2);
+  }
+  .paintings-prev { left: 6px; }
+  .paintings-next { right: 6px; }
 }
 .cat-grid figcaption span[lang="fa"] {
   font-family: var(--serif);
