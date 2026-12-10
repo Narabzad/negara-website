@@ -1540,7 +1540,7 @@ footer.foot a:hover { color: var(--accent); border-color: var(--accent); }
   flex: 0 0 calc((100% - 1.4rem) / 3);
   width: calc((100% - 1.4rem) / 3);
   aspect-ratio: 3 / 4;
-  object-fit: cover;
+  object-fit: contain;
   border-radius: 4px;
   display: block;
   background: var(--bg);
