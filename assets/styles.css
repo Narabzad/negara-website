@@ -267,6 +267,34 @@ h1 .accent {
 .link-row a:hover::before,
 .link-row a:hover::after { color: var(--accent); }
 
+.link-row--pop { gap: 0.7rem; }
+.link-row--pop .btn-pop {
+  padding: 0.55rem 1.15rem;
+  border: 1.5px solid var(--accent);
+  border-radius: 999px;
+  color: var(--accent);
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  line-height: 1;
+  transition: background 0.15s ease, color 0.15s ease, transform 0.15s ease, box-shadow 0.15s ease;
+}
+.link-row--pop .btn-pop::before,
+.link-row--pop .btn-pop::after { content: none; }
+.link-row--pop .btn-pop:hover {
+  background: var(--accent) !important;
+  color: #fff;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 14px rgba(181, 57, 93, 0.25);
+}
+.link-row--pop .btn-pop--solid {
+  background: var(--accent) !important;
+  color: #fff;
+}
+.link-row--pop .btn-pop--solid:hover {
+  background: #9a2e4e !important;
+  border-color: #9a2e4e;
+}
+
 /* -------- sections -------- */
 .section { margin: 5rem 0; }
 
